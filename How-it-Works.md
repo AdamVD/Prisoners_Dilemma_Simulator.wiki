@@ -1,0 +1,11 @@
+<h2>General Information on the Iterated Prisoner's Dilemma</h2>
+
+<p>
+The iterative version of the prisoner's dilemma gives the "game" multiple rounds. Each new round has a certain weight, or discount parameter, that is applied to each players scores for a given round. The formula for the application of this weight is <code>&omega;<sup>n</sup></code>, where <code>0&lt;&omega;&le;1</code> and <code>n</code> is the current round number.
+</p>
+
+<blockquote>
+Ex: During the fifth round of a simulation between two prisoners when <code>&omega;=.75</code>, the weight is <code>.75<sup>5</sup>=.237</code>
+</blockquote>
+
+<p>In this simulator, the number of rounds in each "game" between two prisoner algorithms is a different random number every game, with a user-defined maximum. <a href="Link to wiki page">This can be changed to a constant if desired</a>. The value for calculating weight, <code>&omega;</code>, is a user-defined constant, remaining the same throughout all "games". <a href="Link to wiki page">This can be changed to a random value if desired</a>. The winner of a given "game" would be the player with the highest number of points upon completion of the random number of rounds, however the result of individual games is not important for this simulator.</p>
