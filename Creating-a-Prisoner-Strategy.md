@@ -1,0 +1,92 @@
+The goal of this simulator is to make the creation of new strategies as easy as possible. To achieve this, new prisoner objects inherit from a superclass named <em>Prisoner</em>. The code for this superclass can be found in <a href="Prisoner.java"><em>src/Strategies/Prisoner.java</em></a>. To create your own prisoner algorithm, make a new public class with a name of your choice, and extend the Prisoner superclass.
+
+```
+package Strategies;
+
+public class ClassName extends Prisoner {
+    ...
+}
+```
+###Required Methods
+At a minimum, your class must override three methods from the superclass. They are: *choose*, *evolve*, and *toString*.
+
+####choose()
+The choose method will be called when the prisoner is asked to make a decision, exploit or comply. It is up to your algorithm to do any necessary processing to determine its decision. The boolean values for the two options are defined by constant fields in the *Prisoner* superclass. I would strongly recommend using <code>return EXPLOIT;</code> or <code>return COMPLY;</code> to avoid confusion.
+
+From the *AlwaysComply* strategy:
+
+```
+public class AlwaysComply extends Prisoner {
+    @Override
+    public boolean choose() {
+        return COMPLY;
+    }
+}
+```
+
+####evolve()
+The evolve method will be called when the prisoner survives a generation, and is now being asked to reproduce/evolve. This expects a single new prisoner to be returned that will be added to the pool of prisoners for the next generation. In its simplest form, this method will return a new object that is an exact copy of the prisoner the method was called on. This requirement will be removed in version 1.2 for prisoner objects that do not require custom constructors.
+
+From the *AlwaysComply* strategy:
+
+```
+public class AlwaysComply extends Prisoner {
+    @Override
+    public Prisoner evolve() {
+        return new AlwaysComply();
+    }
+}
+```
+
+Optionally, if you would like your algorithm to introduce actual evolution, you might choose to initialize your new object using randomly generated parameters that will change the behavior of your prisoner.
+
+####toString()
+This method simply tells the interface what information to show about your prisoner object. For readability and functionality, it should be short and show the cumulative score of the prisoner.
+
+From the *AlwaysComply* strategy:
+
+```
+public class AlwaysComply extends Prisoner {
+    @Override
+    public String toString() {
+        return "Always Comply with cumulative score: " + cumulativeScore;
+    }
+}
+```
+
+###Optional Methods
+You may choose to implement any of these methods depending on the level of customization you have implemented in your prisoner strategy. Along with these methods that can be overridden from the superclass, you can create any number of your own methods and fields to run your decision making algorithm and store information.
+
+####notifyOpponentChoice(boolean choice)
+This method notifies the prisoner of what the other prisoner's choice was in the previous round. This method is called upon the completion of each round.
+
+From the *TitForTat* strategy:
+
+```
+public class TitForTat extends Prisoner {
+    private boolean prevOppMove = COMPLY;
+    @override
+    public void notifyOpponentChoice(boolean choice) {
+        prevOppMove = choice;
+    }
+}
+```
+
+####notifyGameOver()
+This notification method is called on both relevant prisoner objects at the end of a game. It can be used to reset certain fields contained within your object, or any other purpose you see fit. **The function must include a line to reset the score of the prisoner:** <code>score = 0;</code>. This requirement will be removed in version 1.01 to prevent errors.
+
+From the *TitForTat* strategy:
+
+```
+public class TitForTat extends Prisoner {
+    private boolean prevOppMove = COMPLY;
+    @Override
+    public void notifyGameOver() {
+        score = 0;
+        prevOppMove = COMPLY;
+    }
+}
+```
+
+####notifyGenerationOver()
+This notification method is called on all living prisoner's at the end of a generation (after all games are played). It can be used to reset certain fields contained within your object, or any other purpose you see fit. **The function must include a line to reset the cumulative score of the prisoner:** <code>cumulativeScore = 0;</code>. This requirement will be removed in version 1.01 to prevent errors.
