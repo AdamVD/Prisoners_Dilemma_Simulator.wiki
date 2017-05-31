@@ -24,5 +24,6 @@ In order to quickly determine which prisoner algorithm is the most effective whe
     <li>The scores for each prisoner are reset</li>
     <li>Back to step one until stopped</li>
 </ol>
+
 In its current state, the simulator is able to handle hundreds of fairly simple prisoners without taking large amounts of time.
 </p>
