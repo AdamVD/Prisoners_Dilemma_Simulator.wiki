@@ -7,5 +7,5 @@ This Wiki assumes that you know basic information about the Prisoner's Dilemma. 
 <h5>Navigation</h5>
 
 <ul>
-    <li><a href="How-it-Works.md">How it Works</a></li>
+    <li><a href="How-it-Works">How it Works</a></li>
 </ul>
