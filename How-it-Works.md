@@ -1,11 +1,11 @@
 <h2>General Information on the Iterated Prisoner's Dilemma</h2>
 
 <p>
-The iterative version of the prisoner's dilemma gives the "game" multiple rounds. Each new round has a certain weight, or discount parameter, that is applied to each player's scores for a given round. The formula for retrieving the value of this weight is <code>&omega;<sup>n</sup></code>, where <code>0&lt;&omega;&le;1</code> and <code>n</code> is the current round number.
+The iterative version of the prisoner's dilemma gives the "game" multiple rounds. Each new round has a certain weight, or discount parameter, that is applied to each player's scores for a given round. The formula for retrieving the value of this weight is <code>&omega;<sup>n-1</sup></code>, where <code>0&lt;&omega;&le;1</code> and <code>n</code> is the current round number.
 </p>
 
 <blockquote>
-Ex: During the fifth round of a simulation between two prisoners when <code>&omega;=.75</code>, the weight is <code>.75<sup>5</sup>&asymp;.237</code>
+Ex: During the fifth round of a simulation between two prisoners when <code>&omega;=.75</code>, the weight is <code>.75<sup>4</sup>&asymp;.316</code>
 </blockquote>
 
 <p>
