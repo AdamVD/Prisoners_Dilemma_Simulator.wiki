@@ -9,4 +9,5 @@ This Wiki assumes that you know basic information about the Prisoner's Dilemma. 
 <ul>
     <li><a href="How-it-Works">How it Works</a></li>
     <li><a href="Creating-a-Prisoner-Strategy">Creating a Prisoner Strategy</a></li>
+    <li><a href="Running-The-Simulator">Running The Simulator</a></li>
 </ul>
